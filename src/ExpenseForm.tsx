@@ -141,7 +141,7 @@ export function ExpenseForm({ target, onClose, onAddCategory }: Props) {
         automaticallyAdjustKeyboardInsets
         keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 20, paddingBottom: insets.bottom + 32 }}>
+        contentContainerStyle={{ padding: 20, paddingBottom: initial ? 20 : insets.bottom + 32 }}>
         <View style={styles.amountRow}>
           <TextInput
             accessibilityLabel="Částka v korunách"
@@ -277,8 +277,10 @@ export function ExpenseForm({ target, onClose, onAddCategory }: Props) {
           onChangeText={setNote}
           style={[styles.card, styles.note, { backgroundColor: t.card, color: t.text }]}
         />
+      </ScrollView>
 
-        {initial ? (
+      {initial ? (
+        <View style={[styles.footer, { backgroundColor: t.bg, borderColor: t.line, paddingBottom: Math.max(insets.bottom, 12) }]}>
           <Pressable
             accessibilityRole="button"
             onPress={() =>
@@ -291,8 +293,8 @@ export function ExpenseForm({ target, onClose, onAddCategory }: Props) {
               {confirming ? 'Opravdu smazat?' : rule ? 'Smazat pravidelný výdaj' : 'Smazat výdaj'}
             </Text>
           </Pressable>
-        ) : null}
-      </ScrollView>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -326,5 +328,6 @@ const styles = StyleSheet.create({
   },
   cellText: { fontSize: 13, marginTop: 6 },
   note: { fontSize: 17, paddingHorizontal: 16, minHeight: 56 },
-  delete: { borderRadius: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 12 },
+  delete: { borderRadius: 16, minHeight: 52, alignItems: 'center', justifyContent: 'center' },
+  footer: { paddingHorizontal: 20, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
 });
