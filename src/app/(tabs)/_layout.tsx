@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
+import { Platform } from 'react-native';
 
 import { StatusGate } from '../../StatusGate';
 import { useTheme } from '../../theme';
@@ -36,6 +37,16 @@ export default function TabsLayout() {
             title: 'Kategorie',
             tabBarIcon: ({ focused, size }) => (
               <Ionicons name="pricetags-outline" size={size} color={focused ? t.accent : t.muted} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="backup"
+          options={{
+            title: 'Záloha',
+            href: Platform.OS === 'web' ? undefined : null,
+            tabBarIcon: ({ focused, size }) => (
+              <Ionicons name="cloud-download-outline" size={size} color={focused ? t.accent : t.muted} />
             ),
           }}
         />

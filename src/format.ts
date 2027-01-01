@@ -65,3 +65,9 @@ export const parseAmount = (input: string) => {
   const [whole, rest = ''] = input.split(',');
   return Number(whole || 0) * 100 + Number(rest.padEnd(2, '0'));
 };
+
+/** Číslo se slovem ve správném tvaru: 1 výdaj, 2 výdaje, 5 výdajů. */
+export const plural = (n: number, one: string, few: string, many: string) =>
+  `${n}${NBSP}${n === 1 ? one : n >= 2 && n <= 4 ? few : many}`;
+
+export const countExpenses = (n: number) => plural(n, 'výdaj', 'výdaje', 'výdajů');

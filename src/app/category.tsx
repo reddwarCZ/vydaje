@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CATEGORY_COLORS, CATEGORY_ICONS, FALLBACK_ID, type Category } from '../categories';
 import { CategoryIcon } from '../CategoryIcon';
+import { countExpenses } from '../format';
 import { FormHeader } from '../FormHeader';
 import { StatusGate } from '../StatusGate';
 import { useStore } from '../store';
@@ -23,8 +24,6 @@ export default function CategoryRoute() {
 const newId = () => `c-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 const same = (a: string, b: string) => a.trim().toLocaleLowerCase('cs') === b.trim().toLocaleLowerCase('cs');
-
-const countExpenses = (n: number) => `${n} ${n === 1 ? 'výdaj' : n >= 2 && n <= 4 ? 'výdaje' : 'výdajů'}`;
 
 function CategoryForm() {
   const t = useTheme();

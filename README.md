@@ -10,6 +10,11 @@ Jednoduchá aplikace pro iPhone na zapisování výdajů. Data zůstávají jen 
 
 Výdaje zadané v Safari a v aplikaci z plochy se ukládají odděleně.
 
+## Záloha
+
+Záložka **Záloha** uloží všechna data do souboru (třeba do iCloud Drive) a umí je z něj obnovit.
+Obnovení nahradí současná data. Soubor není šifrovaný.
+
 ## Nasazení
 
 `npm install` a `npm run build:web` vytvoří složku `dist`. Její obsah patří na web s HTTPS
